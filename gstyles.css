@@ -1,0 +1,147 @@
+@import url('https://fonts.googleapis.com/css2?family=MedievalSharp&display=swap');
+
+body {
+    font-family: Arial, sans-serif;
+    /* Match canvas gradient with a solid approximation */
+    background-color: #64c864; /* Midpoint of the gradient (100, 200, 100 to 50, 150, 50) */
+    margin: 0;
+    padding: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+.container {
+    text-align: center;
+    background-color: rgba(100, 200, 100, 0.9); /* Slightly transparent to blend with canvas */
+    padding: 20px;
+    border-radius: 15px;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.2);
+    max-width: 1200px;
+    width: 100%;
+}
+
+h1 {
+    font-family: 'MedievalSharp', cursive;
+    color: #4a2c0b;
+    font-size: 3em;
+    margin-bottom: 10px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+#turn {
+    font-size: 1.2em;
+    color: #4a2c0b;
+    margin-bottom: 10px;
+    padding: 5px 15px;
+    border-radius: 5px;
+    background-color: rgba(255, 255, 200, 0.8);
+    display: inline-block;
+}
+
+#turn:contains("Blue") {
+    color: #3232a8;
+}
+
+#turn:contains("Red") {
+    color: #a83232;
+}
+
+#sketch-holder {
+    margin: 0 auto;
+    border: 5px solid #4a2c0b;
+    border-radius: 10px;
+    background-color: #64c864; /* Match canvas background */
+}
+
+#instruction {
+    font-family: Arial, sans-serif; /* Readable font for questions */
+    font-size: 1.2em;
+    color: #4a2c0b;
+    margin: 15px 0;
+    padding: 10px;
+    background-color: rgba(255, 255, 200, 0.8);
+    border-radius: 10px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    white-space: pre-wrap;
+}
+
+#input-area {
+    margin: 15px 0;
+}
+
+#answer-input {
+    width: 100%;
+    max-width: 600px;
+    padding: 15px;
+    font-size: 1em;
+    border: 2px solid #4a2c0b;
+    border-radius: 10px;
+    background-color: #fffde7;
+    resize: vertical;
+    box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+#submit-answer, #correct-btn, #incorrect-btn {
+    padding: 10px 20px;
+    font-family: 'MedievalSharp', cursive;
+    font-size: 1.1em;
+    margin: 5px;
+    border: 2px solid #4a2c0b;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: transform 0.2s, background-color 0.3s;
+}
+
+#submit-answer {
+    background-color: #4CAF50;
+    color: white;
+}
+
+#submit-answer:hover {
+    background-color: #45a049;
+    transform: scale(1.05);
+}
+
+#correct-btn {
+    background-color: #2196F3;
+    color: white;
+}
+
+#correct-btn:hover {
+    background-color: #1e87db;
+    transform: scale(1.05);
+}
+
+#incorrect-btn {
+    background-color: #f44336;
+    color: white;
+}
+
+#incorrect-btn:hover {
+    background-color: #da190b;
+    transform: scale(1.05);
+}
+
+#feedback {
+    font-family: 'MedievalSharp', cursive;
+    font-size: 1.1em;
+    color: #4a2c0b;
+    margin: 15px 0;
+    padding: 10px;
+    background-color: rgba(255, 200, 200, 0.8);
+    border-radius: 10px;
+    white-space: pre-wrap;
+}
+
+/* Responsive Design */
+@media (max-width: 1150px) {
+    #sketch-holder canvas {
+        width: 100% !important;
+        height: auto !important;
+    }
+    #answer-input {
+        max-width: 90%;
+    }
+}

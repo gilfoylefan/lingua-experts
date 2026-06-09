@@ -1,0 +1,987 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>C2 Grammar Mega Pack — Articles • Modals • Conditionals • Tenses • Translation</title>
+  <style>
+    :root{
+      --bg:#0b0d12; --card:#131826; --muted:#8ea0c0; --text:#e9eefc;
+      --ok:#2dd4bf; --bad:#fb7185; --warn:#fbbf24; --line:#25304a;
+      --btn:#2f5bff; --btn2:#1f2a44;
+      --shadow: 0 10px 40px rgba(0,0,0,.35);
+      --radius: 16px;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      --sans: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, "Noto Sans", "Liberation Sans", sans-serif;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0; font-family:var(--sans); background: radial-gradient(1200px 700px at 20% 0%, #18234a 0%, transparent 60%),
+      radial-gradient(900px 600px at 80% 10%, #1a2b2f 0%, transparent 60%),
+      var(--bg);
+      color:var(--text);
+    }
+    header{
+      padding:28px 16px 10px; max-width:1100px; margin:0 auto;
+    }
+    h1{margin:0 0 6px; font-size:22px; letter-spacing:.2px}
+    p{margin:0; color:var(--muted); line-height:1.45}
+    .wrap{max-width:1100px; margin:0 auto; padding:16px}
+    .toolbar{
+      display:flex; gap:10px; flex-wrap:wrap; align-items:center;
+      padding:14px; background:rgba(19,24,38,.75); border:1px solid var(--line);
+      border-radius: var(--radius); box-shadow: var(--shadow);
+      position: sticky; top: 10px; z-index: 10;
+      backdrop-filter: blur(8px);
+    }
+    .toolbar .pill{
+      font-family:var(--mono); font-size:12px; color:var(--muted);
+      padding:8px 10px; border:1px dashed var(--line); border-radius:999px;
+      white-space:nowrap;
+    }
+    button{
+      border:0; padding:10px 12px; border-radius:12px; cursor:pointer;
+      color:var(--text); background:var(--btn); font-weight:600;
+    }
+    button.secondary{background:var(--btn2); border:1px solid var(--line)}
+    button:active{transform:translateY(1px)}
+    .grid{
+      display:grid; grid-template-columns: 1fr; gap:14px; margin-top:14px;
+    }
+    .card{
+      background:rgba(19,24,38,.85);
+      border:1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow:hidden;
+    }
+    .card .head{
+      display:flex; gap:10px; align-items:center; justify-content:space-between;
+      padding:14px 14px; border-bottom:1px solid var(--line);
+      background:linear-gradient(180deg, rgba(255,255,255,.03), transparent);
+    }
+    .card h2{margin:0; font-size:16px}
+    .card .meta{color:var(--muted); font-size:12px}
+    .card .body{padding:14px}
+    details{border:1px solid var(--line); border-radius:14px; padding:10px 12px; background:rgba(255,255,255,.02)}
+    details summary{cursor:pointer; color:var(--muted); font-weight:600}
+    .q{
+      padding:12px 12px; border:1px solid var(--line); border-radius:14px;
+      background:rgba(255,255,255,.02); margin:10px 0;
+    }
+    .q .top{
+      display:flex; gap:10px; justify-content:space-between; align-items:flex-start;
+    }
+    .num{font-family:var(--mono); color:var(--muted); font-size:12px}
+    .prompt{margin:6px 0 0; line-height:1.45}
+    .opts{display:flex; gap:10px; flex-wrap:wrap; margin-top:10px}
+    label.opt{
+      display:flex; gap:8px; align-items:center;
+      padding:8px 10px; border:1px solid var(--line); border-radius:12px;
+      cursor:pointer; background:rgba(255,255,255,.02)
+    }
+    input[type="radio"]{accent-color: var(--btn)}
+    select, textarea, input[type="text"]{
+      width:100%; margin-top:10px;
+      padding:10px 12px; border-radius:12px;
+      border:1px solid var(--line); background:rgba(9,12,18,.7);
+      color:var(--text);
+      outline:none;
+    }
+    textarea{min-height:90px; resize:vertical}
+    .result{
+      margin-top:10px; padding:10px 12px; border-radius:12px;
+      border:1px solid var(--line); background:rgba(0,0,0,.2);
+      display:none;
+    }
+    .result.ok{border-color: rgba(45,212,191,.45)}
+    .result.bad{border-color: rgba(251,113,133,.45)}
+    .result.warn{border-color: rgba(251,191,36,.45)}
+    .badge{
+      font-family:var(--mono); font-size:11px; padding:4px 8px; border-radius:999px;
+      border:1px solid var(--line); color:var(--muted);
+    }
+    .badge.ok{color:var(--ok); border-color: rgba(45,212,191,.45)}
+    .badge.bad{color:var(--bad); border-color: rgba(251,113,133,.45)}
+    .badge.warn{color:var(--warn); border-color: rgba(251,191,36,.55)}
+    .section-actions{display:flex; gap:10px; flex-wrap:wrap; margin-top:12px}
+    .small{font-size:12px; color:var(--muted); line-height:1.45}
+    .two{
+      display:grid; grid-template-columns: 1fr; gap:12px;
+    }
+    @media (min-width: 900px){
+      .two{grid-template-columns: 1fr 1fr}
+    }
+    a{color:#9fb6ff}
+    .footer{padding:22px 16px; max-width:1100px; margin:0 auto; color:var(--muted); font-size:12px}
+  </style>
+</head>
+<body>
+<header>
+  <h1>C2 Mega Pack — интерактивный сайт (проверка + ответы после проверки)</h1>
+  <p>Разделы: <b>Articles (50)</b> • <b>Modals (50)</b> • <b>Conditionals (50)</b> • <b>Tenses (50)</b> • <b>Translation (50)</b>. Ответы показываются <b>только после проверки</b>.</p>
+</header>
+
+<div class="wrap">
+  <div class="toolbar">
+    <span class="pill" id="globalScore">Глобальный счёт: —</span>
+    <button onclick="checkAll()">Проверить всё</button>
+    <button class="secondary" onclick="revealAllAnswers()">Показать все ответы (после проверки)</button>
+    <button class="secondary" onclick="resetAll()">Сбросить всё</button>
+    <span class="pill">Подсказка: перевод оценивается не автоматически — после проверки показывается эталонный вариант.</span>
+  </div>
+
+  <div class="grid" id="app"></div>
+</div>
+
+<div class="footer">
+  <div>Если хочешь — скажи, и я добавлю: таймер, экспорт результатов (JSON/CSV), режим “учитель/студент”, и авто-проверку перевода по нескольким допустимым вариантам/регэкспам.</div>
+</div>
+
+<script>
+/* ========= Helpers ========= */
+const norm = (s) => (s ?? "")
+  .toString()
+  .trim()
+  .toLowerCase()
+  .replace(/\s+/g, " ")
+  .replace(/[“”]/g,'"')
+  .replace(/[’‘]/g,"'")
+  .replace(/[.,!?;:]+$/g,"");
+
+function escapeHtml(str){
+  return (str ?? "").toString()
+    .replaceAll("&","&amp;").replaceAll("<","&lt;")
+    .replaceAll(">","&gt;").replaceAll('"',"&quot;").replaceAll("'","&#039;");
+}
+
+function uniq(arr){ return [...new Set(arr)]; }
+
+/* ========= Data =========
+   Articles = "non-obvious" set (50) + answer key we derived.
+   Modals/Conditionals/Tenses/Translation = based on what you already have in the chat.
+*/
+const DATA = [
+  {
+    id: "articles",
+    title: "Articles (C2+) — Non-obvious (50)",
+    subtitle: "Multiple-choice. Выбери a / the / — (zero article).",
+    type: "mcq",
+    instructions: "Выбери самый подходящий артикль/нулевой артикль.",
+    options: ["a", "the", "—"],
+    questions: [
+      // 1–10
+      {p:'He spent most of his childhood in ___ care system.', a:'the'},
+      {p:'She was taken to ___ court as a witness, not as a defendant.', a:'—'},
+      {p:'After the accident, he remained in ___ hospital for weeks.', a:'—'},
+      {p:'She works in ___ academia but avoids publishing frequently.', a:'—'},
+      {p:'He returned to ___ prison ten years later — this time as a lawyer.', a:'—'},
+      {p:'The child was placed under ___ protection of social services.', a:'the'},
+      {p:'She gained access to ___ education her parents never had.', a:'the'},
+      {p:'He’s currently in ___ therapy after severe burnout.', a:'—'},
+      {p:'The novel explores life on ___ welfare.', a:'—'},
+      {p:'She’s been in ___ politics since her early twenties.', a:'—'},
+      // 11–20
+      {p:'___ Congo is richer in resources than people assume.', a:'the'},
+      {p:'He grew up near ___ Ruhr, one of Europe’s industrial centres.', a:'the'},
+      {p:'___ Sahel has been heavily affected by climate change.', a:'the'},
+      {p:'She spent years researching communities along ___ Upper Nile.', a:'the'},
+      {p:'___ Bronx has undergone major social transformation.', a:'the'},
+      {p:'___ Silicon Valley no longer represents a single ideology.', a:'—'},
+      {p:'They travelled across ___ Levant studying regional dialects.', a:'the'},
+      {p:'___ Pacific Northwest attracts digital nomads.', a:'the'},
+      {p:'He was stationed in ___ Crimea before the conflict.', a:'—'},
+      {p:'___ Hague is known primarily for international law.', a:'the'},
+      // 21–30
+      {p:'She was elected ___ head of department unanimously.', a:'—'},
+      {p:'He works as ___ consultant in organisational psychology.', a:'a'},
+      {p:'She speaks as ___ expert rather than a policymaker.', a:'a'}, // "an" acceptable; we treat "a" as key option
+      {p:'He was appointed ___ director general last year.', a:'—'},
+      {p:'She teaches ___ linguistics at postgraduate level.', a:'—'},
+      {p:'He’s not ___ manager by training, but by necessity.', a:'a'},
+      {p:'She became ___ mother at a very young age.', a:'a'},
+      {p:'He acted as ___ mediator during negotiations.', a:'a'},
+      {p:'She remained ___ outsider despite years in the field.', a:'a'}, // "an" acceptable
+      {p:'He writes from ___ position of moral authority.', a:'a'},
+      // 31–40
+      {p:'___ freedom she demands is absolute.', a:'the'},
+      {p:'___ freedom is never without responsibility.', a:'—'},
+      {p:'He questions ___ concept of success promoted by society.', a:'the'},
+      {p:'She rejects ___ happiness based solely on achievement.', a:'the'},
+      {p:'___ language is both a tool and a barrier.', a:'—'},
+      {p:'___ language she uses signals authority.', a:'the'},
+      {p:'He believes ___ time heals nothing on its own.', a:'—'},
+      {p:'___ time he spent there changed him.', a:'the'},
+      {p:'She challenges ___ idea that talent is innate.', a:'the'},
+      {p:'___ beauty of the argument lies in its simplicity.', a:'the'},
+      // 41–50
+      {p:'He spoke with ___ confidence that surprised everyone.', a:'—'},
+      {p:'He spoke with ___ confidence of someone who had nothing to lose.', a:'the'},
+      {p:'She writes in ___ English shaped by several cultures.', a:'—'},
+      {p:'___ English she speaks reflects her education abroad.', a:'the'},
+      {p:'He approached the problem with ___ pragmatism.', a:'—'},
+      {p:'___ pragmatism of his response shocked idealists.', a:'the'},
+      {p:'She lacks ___ patience required for diplomacy.', a:'the'},
+      {p:'___ patience she showed was strategic.', a:'the'},
+      {p:'He moved through life with ___ ease others envied.', a:'a'},
+      {p:'___ ease with which he lies is unsettling.', a:'the'},
+    ]
+  },
+
+  {
+    id: "modals",
+    title: "Modal Verbs (C2+) — Functions + Choice (50)",
+    subtitle: "Part A: функция (25) • Part B: вставь модальный (25)",
+    type: "mixed",
+    parts: [
+      {
+        id: "modalsA",
+        title: "Part A (1–25): Identify the function",
+        kind: "select",
+        instructions: "Выбери функцию модального глагола (не перевод).",
+        options: uniq([
+          "polite suggestion",
+          "strong logical inference",
+          "unrealised possibility / mild criticism",
+          "logical impossibility",
+          "tentative evaluation",
+          "past habit",
+          "expectation + criticism",
+          "logical expectation",
+          "criticism of past action",
+          "epistemic hedging",
+          "confident assumption",
+          "general characteristic",
+          "politeness / mitigation",
+          "authoritative / legal imposition",
+          "strong possibility",
+          "distancing / soft evaluation",
+          "logical impossibility (past)",
+          "advice framed as opinion",
+          "probability / expectation",
+          "reproach / criticism",
+          "logical inference (past)",
+          "absence of obligation",
+          "hypothetical reasoning",
+          "possibility of disagreement",
+          "mitigation / reduced responsibility",
+        ]),
+        questions: [
+          {p:'You might want to reconsider your position.', a:'polite suggestion'},
+          {p:'He must be joking — no one could believe that.', a:'strong logical inference'},
+          {p:'She could have told us earlier.', a:'unrealised possibility / mild criticism'},
+          {p:'That can’t be the final version — it contradicts the data.', a:'logical impossibility'},
+          {p:'You may find the tone somewhat confrontational.', a:'tentative evaluation'},
+          {p:'He would question authority even as a child.', a:'past habit'},
+          {p:'She should know better by now.', a:'expectation + criticism'},
+          {p:'That ought to settle the matter.', a:'logical expectation'},
+          {p:'You needn’t have responded so quickly.', a:'criticism of past action'},
+          {p:'He may have been exaggerating slightly.', a:'epistemic hedging'},
+          {p:'This will be John calling again.', a:'confident assumption'},
+          {p:'She can be very persuasive when she wants to.', a:'general characteristic'},
+          {p:'You wouldn’t happen to know her email, would you?', a:'politeness / mitigation'},
+          {p:'He shall remain anonymous.', a:'authoritative / legal imposition'},
+          {p:'That might well explain the discrepancy.', a:'strong possibility'},
+          {p:'You could say he handled it diplomatically.', a:'distancing / soft evaluation'},
+          {p:'She can’t have meant it seriously.', a:'logical impossibility (past)'},
+          {p:'I wouldn’t trust that source entirely.', a:'advice framed as opinion'},
+          {p:'This should be enough to convince them.', a:'probability / expectation'},
+          {p:'You might have warned us first.', a:'reproach / criticism'},
+          {p:'He must have known the consequences.', a:'logical inference (past)'},
+          {p:'She need not justify herself.', a:'absence of obligation'},
+          {p:'That would explain his reaction.', a:'hypothetical reasoning'},
+          {p:'You may not agree with the approach.', a:'possibility of disagreement'},
+          {p:'He can hardly be blamed for the outcome.', a:'mitigation / reduced responsibility'},
+        ]
+      },
+      {
+        id: "modalsB",
+        title: "Part B (26–50): Choose the correct modal",
+        kind: "mcq",
+        instructions: "Выбери лучший вариант.",
+        questions: [
+          {p:'She ___ have anticipated the backlash — it was obvious.', opts:['must','should','could'], a:'must'},
+          {p:'You ___ want to soften the wording slightly.', opts:['might','must','can'], a:'might'},
+          {p:'That explanation ___ be accurate given the timeline.', opts:['can’t','mustn’t','wouldn’t'], a:'can’t'},
+          {p:'He ___ have misunderstood the instructions.', opts:['may','must','should'], a:'may'},
+          {p:'This ___ be the solution we were looking for.', opts:['might','shall','ought'], a:'might'},
+          {p:'You ___ have bothered — we had already decided.', opts:['needn’t','shouldn’t','mustn’t'], a:'needn’t'},
+          {p:'She ___ question the methodology, but she chose not to.', opts:['could','would','must'], a:'could'},
+          {p:'That ___ explain why the data was excluded.', opts:['would','should','can'], a:'would'},
+          {p:'You ___ expect unanimous support at this stage.', opts:['can’t','shouldn’t','wouldn’t'], a:'shouldn’t'},
+          {p:'He ___ be exaggerating to make a point.', opts:['may','must','shall'], a:'may'},
+          {p:'This ___ strike some readers as overly critical.', opts:['may','must','need'], a:'may'},
+          {p:'She ___ have been more careful with her phrasing.', opts:['should','must','may'], a:'should'},
+          {p:'You ___ assume malicious intent without evidence.', opts:['can’t','mustn’t','wouldn’t'], a:'mustn’t'},
+          {p:'That ___ have gone unnoticed if not for the timing.', opts:['might','must','shall'], a:'might'},
+          {p:'He ___ know the answer — he wrote the report.', opts:['must','can','should'], a:'must'},
+          {p:'You ___ find the argument unconvincing.', opts:['may','must','would'], a:'may'},
+          {p:'This ___ have been handled differently.', opts:['could','must','shall'], a:'could'},
+          {p:'She ___ insist on absolute transparency.', opts:['will','can','must'], a:'will'},
+          {p:'That ___ be a deliberate omission.', opts:['might','should','would'], a:'might'},
+          {p:'You ___ have mentioned this earlier.', opts:['might','must','can'], a:'might'},
+          {p:'He ___ be held responsible for decisions made before his appointment.', opts:['cannot','must not','should not'], a:'cannot'},
+          {p:'This ___ be interpreted as criticism.', opts:['could','must','need'], a:'could'},
+          {p:'You ___ take that tone with senior staff.', opts:['wouldn’t','mustn’t','couldn’t'], a:'mustn’t'},
+          {p:'She ___ have realised the implications by then.', opts:['must','should','might'], a:'must'},
+          {p:'That ___ explain everything, actually.', opts:['would','can','must'], a:'would'},
+        ]
+      }
+    ]
+  },
+
+  {
+    id: "conditionals",
+    title: "Conditionals (C2) — Advanced (50)",
+    subtitle: "Part A: выбери форму (25) • Part B: назови тип/логику (25)",
+    type: "mixed",
+    parts: [
+      {
+        id: "condA",
+        title: "Part A (1–25): Choose the BEST option",
+        kind: "mcqABC",
+        instructions: "Выбери вариант a/b/c.",
+        questions: [
+          {p:'If he ___ less defensive during the meeting, the discussion might have been more productive.', opts:['were','had been','would be'], a:'b'},
+          {p:'Had she ___ the data more carefully, the error would not have gone unnoticed.', opts:['reviewed','been reviewing','review'], a:'a'},
+          {p:'If you ___ any objections, now would be the time to raise them.', opts:['have','had','should have'], a:'a'},
+          {p:'If it ___ for his intervention, the project would have collapsed months ago.', opts:['wasn’t','hadn’t been','wouldn’t be'], a:'b'},
+          {p:'Were the proposal ___ more clearly structured, it might gain wider support.', opts:['to be','being','been'], a:'a'},
+          {p:'If she ___ the position back then, she would be leading the department now.', opts:['accepted','had accepted','would accept'], a:'b'},
+          {p:'Suppose he ___ entirely honest — how would that change your assessment?', opts:['were','had been','is'], a:'a'},
+          {p:'If the report ___ tomorrow, the board will reconsider its decision.', opts:['is released','were released','had been released'], a:'a'},
+          {p:'Had they ___ earlier, we might still have time to revise the draft.', opts:['responded','respond','responding'], a:'a'},
+          {p:'If he ___ more attention to detail, he wouldn’t be facing this situation now.', opts:['paid','had paid','would pay'], a:'b'},
+          {p:'Even if she ___ the opportunity, she would probably decline.', opts:['is offered','were offered','had been offered'], a:'b'},
+          {p:'If you ___ the broader context, his reaction becomes understandable.', opts:['consider','considered','had considered'], a:'a'},
+          {p:'Were it not ___ the funding constraints, the experiment could proceed.', opts:['for','to','with'], a:'a'},
+          {p:'If he ___ less impulsive by nature, the outcome might have differed.', opts:['were','had been','would be'], a:'a'},
+          {p:'If the warning ___ seriously at the time, this crisis could have been avoided.', opts:['was taken','had been taken','were taken'], a:'b'},
+          {p:'Had she known how it would unfold, she ___ differently.', opts:['acts','would act','would have acted'], a:'c'},
+          {p:'If you ___ planning to challenge the findings, you should prepare stronger evidence.', opts:['are','were','had been'], a:'a'},
+          {p:'If he ___ to disclose the information earlier, the response would be less severe now.', opts:['chose','had chosen','would choose'], a:'b'},
+          {p:'If the theory ___ valid, it would explain the anomaly.', opts:['proves','proved','had proved'], a:'a'},
+          {p:'If I ___ you, I’d reconsider the tone of that email.', opts:['am','were','had been'], a:'b'},
+          {p:'Provided that the conditions ___ met, the agreement will remain in force.', opts:['are','were','had been'], a:'a'},
+          {p:'If the implications ___ fully understood at the time, resistance would have been stronger.', opts:['are','were','had been'], a:'c'},
+          {p:'If she ___ more receptive now, negotiations might resume.', opts:['were','had been','would be'], a:'a'},
+          {p:'But for his insistence, the issue ___ unresolved.', opts:['remains','would remain','would have remained'], a:'c'},
+          {p:'If you ___ so quick to dismiss alternatives, you might discover better solutions.', opts:['aren’t','weren’t','hadn’t been'], a:'a'},
+        ]
+      },
+      {
+        id: "condB",
+        title: "Part B (26–50): Identify the TYPE / LOGIC",
+        kind: "select",
+        instructions: "Выбери тип/логику условного (C2 labels).",
+        options: [
+          "First Conditional",
+          "Second Conditional",
+          "Third Conditional",
+          "Mixed (past → present/future)",
+          "Mixed (present trait → past result)",
+          "Inverted Second Conditional",
+          "Inverted Third Conditional",
+          "Implied Third Conditional",
+          "Zero Conditional",
+          "Pragmatic / discourse conditional",
+          "First Conditional (concessive)",
+          "Zero Conditional (logical)",
+          "Zero Conditional (evaluative)",
+          "Mixed (past → present)",
+        ],
+        questions: [
+          {p:'If he knew then what he knows now, he would act differently.', a:'Mixed (past → present/future)'},
+          {p:'Had the committee reached a consensus, the announcement would already have been made.', a:'Inverted Third Conditional'},
+          {p:'If she’s finished the analysis, we can proceed.', a:'First Conditional'},
+          {p:'If he weren’t so risk-averse, he might have pursued the opportunity.', a:'Mixed (present trait → past result)'},
+          {p:'Were they to reconsider the proposal, significant changes would follow.', a:'Inverted Second Conditional'},
+          {p:'If the results are accurate, the theory holds.', a:'Zero Conditional'},
+          {p:'If the decision had been delayed, we’d be in a far worse position now.', a:'Mixed (past → present)'},
+          {p:'Even if you explain it again, she won’t change her mind.', a:'First Conditional (concessive)'},
+          {p:'Had it not been for external pressure, the policy would still be in place.', a:'Implied Third Conditional'},
+          {p:'If you had any intention of cooperating, this would look very different.', a:'Pragmatic / discourse conditional'},
+          {p:'If the findings prove correct, the implications will be substantial.', a:'First Conditional'},
+          {p:'If he were paying attention, he’d have noticed the flaw earlier.', a:'Mixed (present trait → past result)'},
+          {p:'If the data were more reliable, the conclusions would have been stronger.', a:'Second Conditional'},
+          {p:'If she has already left, there’s no point calling.', a:'First Conditional'},
+          {p:'If the risks had been properly assessed, the project wouldn’t be under review now.', a:'Mixed (past → present)'},
+          {p:'Were the situation reversed, he would expect understanding.', a:'Inverted Second Conditional'},
+          {p:'If you’re looking for reassurance, this may not be it.', a:'Pragmatic / discourse conditional'},
+          {p:'If the assumption were false, the model would collapse.', a:'Second Conditional'},
+          {p:'Had they acted sooner, we wouldn’t be dealing with this fallout.', a:'Third Conditional'},
+          {p:'If the explanation sounds vague, it probably is.', a:'Zero Conditional (evaluative)'},
+          {p:'If she’d been more cautious, she wouldn’t be under scrutiny now.', a:'Mixed (past → present)'},
+          {p:'If he doesn’t respond by Friday, the offer expires.', a:'First Conditional'},
+          {p:'If the premise holds, the argument follows logically.', a:'Zero Conditional (logical)'},
+          {p:'If I had to summarise the issue, it’s one of trust.', a:'Pragmatic / discourse conditional'},
+          {p:'If that were true, we wouldn’t be having this conversation.', a:'Second Conditional'},
+        ]
+      }
+    ]
+  },
+
+  {
+    id: "tenses",
+    title: "Tenses (C2) — Advanced & Non-obvious (50)",
+    subtitle: "Multiple-choice (a/b/c).",
+    type: "mcqABC",
+    instructions: "Выбери наиболее подходящую форму/время.",
+    questions: [
+      {p:'By the time the committee reaches a decision, the issue ___ far more complex than initially assumed.', opts:['becomes','will have become','has become'], a:'b'},
+      {p:'She speaks as if she ___ this argument many times before.', opts:['rehearsed','had rehearsed','has rehearsed'], a:'b'},
+      {p:'I was surprised to find that the data ___ differently depending on the model used.', opts:['behaves','behaved','had behaved'], a:'a'},
+      {p:'At that point, no one realised how rapidly the situation ___.', opts:['deteriorates','was deteriorating','had deteriorated'], a:'b'},
+      {p:'This is the first time the theory ___ subjected to such scrutiny.', opts:['is','has been','had been'], a:'b'},
+      {p:'He insists that the report ___ intentionally misleading.', opts:['is','was','had been'], a:'a'},
+      {p:'By next spring, they ___ the framework for over a decade.', opts:['will develop','will have developed','will have been developing'], a:'c'},
+      {p:'She paused, as though she ___ whether to continue.', opts:['considers','was considering','had been considering'], a:'c'},
+      {p:'The longer the negotiations ___, the less likely a compromise becomes.', opts:['continue','are continuing','have continued'], a:'a'},
+      {p:'Hardly ___ the announcement been made when objections began to surface.', opts:['has','had','was'], a:'b'},
+      {p:'He speaks with confidence, as someone who ___ the outcome inevitable.', opts:['considers','has considered','had considered'], a:'a'},
+      {p:'At no point ___ the possibility of failure openly discussed.', opts:['was','has been','had been'], a:'b'},
+      {p:'She maintains that she ___ no prior knowledge of the incident.', opts:['has','had','has had'], a:'c'},
+      {p:'If you listen carefully, you’ll notice the tone ___ subtly shifting.', opts:['is','has been','will be'], a:'a'},
+      {p:'It was the third time that year the proposal ___.', opts:['is rejected','has been rejected','had been rejected'], a:'c'},
+      {p:'He claims he ___ the issue before it escalated.', opts:['addresses','addressed','had addressed'], a:'c'},
+      {p:'This matter ___ under review for some time now.', opts:['is','has been','had been'], a:'b'},
+      {p:'She acts as though the consequences ___ irrelevant.', opts:['are','were','had been'], a:'b'},
+      {p:'By the end of the interview, it was clear that he ___ several key points.', opts:['avoids','has avoided','had avoided'], a:'c'},
+      {p:'Rarely ___ such a sharp divide between theory and practice.', opts:['we see','have we seen','we have seen'], a:'b'},
+      {p:'The report suggests that public trust ___ steadily declining.', opts:['is','has been','had been'], a:'b'},
+      {p:'He was visibly relieved, as if a burden ___ lifted.', opts:['is','has been','had been'], a:'c'},
+      {p:'The more evidence ___, the harder it becomes to ignore.', opts:['emerges','has emerged','is emerging'], a:'a'},
+      {p:'She said she ___ the implications at the time.', opts:['doesn’t understand','didn’t understand','hadn’t understood'], a:'b'},
+      {p:'This is exactly the kind of issue that ___ organisations off guard.', opts:['catches','has caught','is catching'], a:'a'},
+      {p:'For months, the team ___ towards a solution without realising the flaw.', opts:['works','worked','had been working'], a:'c'},
+      {p:'Not until later ___ how significant the omission was.', opts:['did they realise','they realised','had they realised'], a:'a'},
+      {p:'She sounds as though she ___ the decision long before it was announced.', opts:['anticipates','anticipated','had anticipated'], a:'c'},
+      {p:'At the time, I didn’t know that he ___ under enormous pressure.', opts:['operates','was operating','had been operating'], a:'c'},
+      {p:'This is the second time the issue ___ raised during the review.', opts:['is','has been','had been'], a:'b'},
+      {p:'He behaves as if the agreement ___ binding.', opts:['is','were','had been'], a:'b'},
+      {p:'By the time they intervened, the damage ___.', opts:['is done','has been done','had been done'], a:'c'},
+      {p:'She keeps referring to data that ___ no longer relevant.', opts:['is','has been','was'], a:'c'},
+      {p:'Throughout the discussion, he ___ carefully avoiding direct answers.', opts:['is','has been','was'], a:'c'},
+      {p:'The expectation was that costs ___ once production scaled up.', opts:['decrease','would decrease','will decrease'], a:'b'},
+      {p:'It’s not that he ___ unaware of the risks — he simply underestimated them.', opts:['is','was','had been'], a:'b'},
+      {p:'By now, you ___ the pattern emerging.', opts:['see','have seen','should be seeing'], a:'c'},
+      {p:'She spoke quietly, as though the walls ___ listening.', opts:['are','were','had been'], a:'b'},
+      {p:'Never before ___ the organisation faced such scrutiny.', opts:['it has','has it','it had'], a:'b'},
+      {p:'The figures indicate that inflation ___ at a slower rate recently.', opts:['rises','has risen','had risen'], a:'b'},
+      {p:'He looked exhausted, as if he ___ all night.', opts:['works','has worked','had been working'], a:'c'},
+      {p:'The decision ___ controversial since its announcement.', opts:['is','has been','had been'], a:'b'},
+      {p:'She denied that she ___ any documents prior to the meeting.', opts:['reviews','has reviewed','had reviewed'], a:'c'},
+      {p:'By the time the error was detected, the report ___.', opts:['circulates','has circulated','had already circulated'], a:'c'},
+      {p:'This is not the first time concerns ___ raised about transparency.', opts:['are','have been','had been'], a:'b'},
+      {p:'He talks about the incident as though it ___ yesterday.', opts:['happens','happened','had happened'], a:'b'},
+      {p:'The longer this situation ___ unresolved, the greater the risk becomes.', opts:['remains','has remained','is remaining'], a:'a'},
+      {p:'She admitted she ___ the warning signs at the time.', opts:['ignores','ignored','had ignored'], a:'c'},
+      {p:'From what we can tell, the policy ___ gradually losing support.', opts:['is','has been','had been'], a:'b'},
+      {p:'By the time you read this, the situation ___.', opts:['changes','will change','will have changed'], a:'c'},
+    ]
+  },
+
+  {
+    id: "translation",
+    title: "Integrated Translation (RU → EN) (50)",
+    subtitle: "Времена + модалы + условные + артикли. Ответы показываются после проверки (как образец).",
+    type: "translation",
+    instructions: "Переведи на естественный английский. После проверки появится suggested C2-level variant (для самопроверки).",
+    questions: [
+      {ru:'Если бы он тогда отнёсся к предупреждению серьёзнее, сейчас ситуация была бы иной.', en:'If he had taken the warning more seriously back then, the situation would be different now.'},
+      {ru:'Не похоже, чтобы она полностью понимала последствия своего решения в тот момент.', en:'She doesn’t seem to have fully understood the implications of her decision at the time.'},
+      {ru:'Вряд ли это можно считать окончательной версией отчёта.', en:'This can hardly be considered the final version of the report.'},
+      {ru:'Если позволишь заметить, аргументация здесь выглядит довольно уязвимой.', en:'If I may say so, the argumentation here appears rather vulnerable.'},
+      {ru:'К тому времени комитет уже обсуждал этот вопрос несколько месяцев.', en:'By that point, the committee had been discussing the issue for several months.'},
+      {ru:'Он говорит так, словно заранее знал, чем всё закончится.', en:'He speaks as though he had known the outcome in advance.'},
+      {ru:'При других обстоятельствах такое поведение было бы недопустимым.', en:'Under different circumstances, such behaviour would be unacceptable.'},
+      {ru:'Не исключено, что данные были интерпретированы слишком вольно.', en:'The data may have been interpreted too loosely.'},
+      {ru:'Если бы не его вмешательство, проект давно бы провалился.', en:'But for his intervention, the project would have failed long ago.'},
+      {ru:'Чем дольше этот вопрос остаётся нерешённым, тем выше риски.', en:'The longer the issue remains unresolved, the higher the risks become.'},
+      {ru:'Она могла бы предупредить нас раньше, но предпочла этого не делать.', en:'She could have warned us earlier but chose not to.'},
+      {ru:'Это не первый раз, когда подобные опасения высказываются публично.', en:'This is not the first time such concerns have been voiced publicly.'},
+      {ru:'Маловероятно, что он действовал без полного осознания последствий.', en:'He can hardly have acted without full awareness of the consequences.'},
+      {ru:'Если верить отчёту, общественное доверие постепенно снижается.', en:'According to the report, public trust has been steadily declining.'},
+      {ru:'В тот момент никто не осознавал, насколько быстро ситуация ухудшается.', en:'At the time, no one realised how rapidly the situation was deteriorating.'},
+      {ru:'Если бы вы не были так поспешны в выводах, результат мог бы быть иным.', en:'If you hadn’t been so quick to draw conclusions, the outcome might have been different.'},
+      {ru:'Он вёл себя так, будто соглашение всё ещё имеет юридическую силу.', en:'He behaved as though the agreement were still legally binding.'},
+      {ru:'Не стоило так быстро отвечать — решение уже было принято.', en:'You needn’t have responded so quickly — the decision had already been made.'},
+      {ru:'Если исходить из имеющихся данных, вывод напрашивается сам собой.', en:'If we go by the available data, the conclusion is self-evident.'},
+      {ru:'Вряд ли её реакцию можно считать необоснованной.', en:'Her reaction can hardly be considered unjustified.'},
+      {ru:'К тому времени, как ошибка была обнаружена, документ уже разослали.', en:'By the time the error was detected, the document had already been circulated.'},
+      {ru:'Он вряд ли мог не заметить противоречия в аргументации.', en:'He can hardly have failed to notice the contradiction in the argument.'},
+      {ru:'Если бы мне пришлось подытожить обсуждение, я бы сказал, что проблема в доверии.', en:'If I had to summarise the discussion, I’d say the issue is one of trust.'},
+      {ru:'Она отрицала, что заранее просматривала материалы.', en:'She denied having reviewed the materials in advance.'},
+      {ru:'Это именно тот тип проблем, который застаёт организации врасплох.', en:'This is exactly the kind of issue that catches organisations off guard.'},
+
+      {ru:'Если бы ситуация была обратной, он ожидал бы большего понимания.', en:'Were the situation reversed, he would expect greater understanding.'},
+      {ru:'Похоже, что это решение вызывает споры с самого момента объявления.', en:'The decision appears to have been controversial since its announcement.'},
+      {ru:'Он говорил с такой уверенностью, словно альтернатив просто не существовало.', en:'He spoke with such confidence as though no alternatives existed.'},
+      {ru:'Если вы ищете однозначных ответов, вы, вероятно, разочаруетесь.', en:'If you’re looking for clear-cut answers, you’re likely to be disappointed.'},
+      {ru:'Не исключено, что он недооценил масштаб последствий.', en:'He may have underestimated the scale of the consequences.'},
+      {ru:'В то время я не знал, что он находится под таким давлением.', en:'At the time, I didn’t know he was under such pressure.'},
+      {ru:'Вряд ли можно утверждать, что проблема была полностью решена.', en:'It can hardly be claimed that the issue was fully resolved.'},
+      {ru:'Если бы условия были выполнены, соглашение оставалось бы в силе.', en:'Provided that the conditions were met, the agreement would remain in force.'},
+      {ru:'Он продолжал ссылаться на данные, которые уже утратили актуальность.', en:'He kept referring to data that was no longer relevant.'},
+      {ru:'Если бы она была более осторожна по своей природе, этого можно было бы избежать.', en:'Had she been more cautious by nature, this could have been avoided.'},
+      {ru:'Не думаю, что это можно интерпретировать как прямую критику.', en:'I don’t think this can be interpreted as direct criticism.'},
+      {ru:'Если принять эту гипотезу, выводы становятся очевидными.', en:'If this hypothesis is accepted, the conclusions become obvious.'},
+      {ru:'Она говорила так, словно стены имели уши.', en:'She spoke as though the walls were listening.'},
+      {ru:'К настоящему моменту вы, вероятно, уже заметили формирующуюся тенденцию.', en:'By now, you will probably have noticed the emerging pattern.'},
+      {ru:'Маловероятно, что такое упущение осталось бы незамеченным.', en:'Such an omission would hardly have gone unnoticed.'},
+      {ru:'Если бы отчёт был опубликован раньше, реакция была бы иной.', en:'Had the report been published earlier, the reaction would have been different.'},
+      {ru:'Он настаивал на полной прозрачности, несмотря на сопротивление.', en:'He insisted on absolute transparency despite the resistance.'},
+      {ru:'Вряд ли она ожидала, что её слова будут восприняты так буквально.', en:'She was unlikely to have expected her words to be taken so literally.'},
+      {ru:'Если бы риски были оценены должным образом, кризиса можно было бы избежать.', en:'Had the risks been properly assessed, the crisis could have been avoided.'},
+      {ru:'Он выглядел так, словно не спал всю ночь.', en:'He looked as if he hadn’t slept all night.'},
+      {ru:'Это тот самый университет, в котором она когда-то преподавала.', en:'This is the university where she once taught.'},
+      {ru:'Вряд ли стоит ожидать единодушной поддержки на этом этапе.', en:'It would be unreasonable to expect unanimous support at this stage.'},
+      {ru:'Если бы мне было позволено выразить мнение, я бы усомнился в обоснованности подхода.', en:'If I were allowed to express an opinion, I would question the validity of the approach.'},
+      {ru:'К тому моменту он уже несколько лет работал над этой проблемой.', en:'By that point, he had been working on the issue for several years.'},
+      {ru:'Если это действительно так, мы бы сейчас не вели этот разговор.', en:'If that were truly the case, we wouldn’t be having this conversation now.'},
+    ]
+  }
+];
+
+/* ========= Rendering ========= */
+const app = document.getElementById("app");
+
+function render(){
+  app.innerHTML = "";
+  DATA.forEach(section => {
+    const card = document.createElement("div");
+    card.className = "card";
+    card.id = "sec_" + section.id;
+
+    const head = document.createElement("div");
+    head.className = "head";
+    head.innerHTML = `
+      <div>
+        <h2>${escapeHtml(section.title)}</h2>
+        <div class="meta">${escapeHtml(section.subtitle || "")}</div>
+      </div>
+      <div class="meta">
+        <span class="badge" id="${section.id}_badge">not checked</span>
+      </div>
+    `;
+
+    const body = document.createElement("div");
+    body.className = "body";
+
+    if(section.type === "mixed"){
+      section.parts.forEach(part => {
+        const wrap = document.createElement("div");
+        wrap.style.marginBottom = "14px";
+        wrap.innerHTML = `
+          <details open>
+            <summary>${escapeHtml(part.title)} <span class="badge" id="${part.id}_badge">not checked</span></summary>
+            <div style="margin-top:10px" class="small">${escapeHtml(part.instructions || "")}</div>
+            <div id="part_${part.id}"></div>
+            <div class="section-actions">
+              <button onclick="checkPart('${section.id}','${part.id}')">Проверить эту часть</button>
+              <button class="secondary" onclick="revealPartAnswers('${section.id}','${part.id}')">Показать ответы (после проверки)</button>
+            </div>
+          </details>
+        `;
+        body.appendChild(wrap);
+      });
+    } else {
+      body.innerHTML = `
+        <div class="small">${escapeHtml(section.instructions || "")}</div>
+        <div id="secBody_${section.id}"></div>
+        <div class="section-actions">
+          <button onclick="checkSection('${section.id}')">Проверить раздел</button>
+          <button class="secondary" onclick="revealSectionAnswers('${section.id}')">Показать ответы (после проверки)</button>
+        </div>
+      `;
+    }
+
+    card.appendChild(head);
+    card.appendChild(body);
+    app.appendChild(card);
+
+    // render content
+    if(section.type === "mixed"){
+      section.parts.forEach(part => renderPart(section, part));
+    } else {
+      renderSection(section);
+    }
+  });
+}
+
+function renderSection(section){
+  const root = document.getElementById("secBody_" + section.id);
+  root.innerHTML = "";
+  if(section.type === "translation"){
+    section.questions.forEach((q, idx) => {
+      const id = `${section.id}_${idx+1}`;
+      const div = document.createElement("div");
+      div.className = "q";
+      div.innerHTML = `
+        <div class="top">
+          <div>
+            <div class="num">Q${idx+1}</div>
+            <div class="prompt"><b>RU:</b> ${escapeHtml(q.ru)}</div>
+          </div>
+          <span class="badge" id="${id}_b">—</span>
+        </div>
+        <textarea id="${id}_in" placeholder="Your EN translation..."></textarea>
+        <div class="result" id="${id}_r"></div>
+      `;
+      root.appendChild(div);
+    });
+    return;
+  }
+
+  // MCQ types
+  section.questions.forEach((q, idx) => {
+    const id = `${section.id}_${idx+1}`;
+    const div = document.createElement("div");
+    div.className = "q";
+    const opts = section.type === "mcqABC" ? q.opts : (q.opts || section.options);
+    const labels = section.type === "mcqABC" ? ["a","b","c"] : opts;
+    const valueMap = section.type === "mcqABC"
+      ? {a: q.opts[0], b:q.opts[1], c:q.opts[2]}
+      : null;
+
+    const optHtml = (section.type === "mcqABC")
+      ? q.opts.map((t,i)=> `
+          <label class="opt">
+            <input type="radio" name="${id}" value="${labels[i]}" />
+            <span><b>${labels[i]})</b> ${escapeHtml(t)}</span>
+          </label>
+        `).join("")
+      : section.options.map(o => `
+          <label class="opt">
+            <input type="radio" name="${id}" value="${o}" />
+            <span>${escapeHtml(o)}</span>
+          </label>
+        `).join("");
+
+    div.innerHTML = `
+      <div class="top">
+        <div>
+          <div class="num">Q${idx+1}</div>
+          <div class="prompt">${escapeHtml(q.p)}</div>
+        </div>
+        <span class="badge" id="${id}_b">—</span>
+      </div>
+      <div class="opts">${optHtml}</div>
+      <div class="result" id="${id}_r"></div>
+    `;
+    root.appendChild(div);
+  });
+}
+
+function renderPart(section, part){
+  const root = document.getElementById("part_" + part.id);
+  root.innerHTML = "";
+
+  part.questions.forEach((q, idx) => {
+    const qid = `${part.id}_${idx+1}`;
+    const div = document.createElement("div");
+    div.className = "q";
+
+    if(part.kind === "select"){
+      const opts = part.options.map(o => `<option value="${escapeHtml(o)}">${escapeHtml(o)}</option>`).join("");
+      div.innerHTML = `
+        <div class="top">
+          <div>
+            <div class="num">Q${idx+1}</div>
+            <div class="prompt">${escapeHtml(q.p)}</div>
+          </div>
+          <span class="badge" id="${qid}_b">—</span>
+        </div>
+        <select id="${qid}_in">
+          <option value="">— choose —</option>
+          ${opts}
+        </select>
+        <div class="result" id="${qid}_r"></div>
+      `;
+    } else if(part.kind === "mcq"){
+      const opts = q.opts.map((o,i)=>`
+        <label class="opt">
+          <input type="radio" name="${qid}" value="${o}" />
+          <span>${escapeHtml(o)}</span>
+        </label>`).join("");
+      div.innerHTML = `
+        <div class="top">
+          <div>
+            <div class="num">Q${idx+1}</div>
+            <div class="prompt">${escapeHtml(q.p)}</div>
+          </div>
+          <span class="badge" id="${qid}_b">—</span>
+        </div>
+        <div class="opts">${opts}</div>
+        <div class="result" id="${qid}_r"></div>
+      `;
+    } else if(part.kind === "mcqABC"){
+      const opts = q.opts.map((o,i)=>`
+        <label class="opt">
+          <input type="radio" name="${qid}" value="${["a","b","c"][i]}" />
+          <span><b>${["a","b","c"][i]})</b> ${escapeHtml(o)}</span>
+        </label>`).join("");
+      div.innerHTML = `
+        <div class="top">
+          <div>
+            <div class="num">Q${idx+1}</div>
+            <div class="prompt">${escapeHtml(q.p)}</div>
+          </div>
+          <span class="badge" id="${qid}_b">—</span>
+        </div>
+        <div class="opts">${opts}</div>
+        <div class="result" id="${qid}_r"></div>
+      `;
+    }
+
+    root.appendChild(div);
+  });
+}
+
+/* ========= Checking logic ========= */
+const state = {
+  checkedSections: new Set(),
+  checkedParts: new Set(),
+  totalCorrect: 0,
+  totalAuto: 0
+};
+
+function setBadge(el, kind){
+  el.classList.remove("ok","bad","warn");
+  if(kind) el.classList.add(kind);
+}
+
+function showResult(qid, status, html){
+  const r = document.getElementById(qid + "_r");
+  const b = document.getElementById(qid + "_b");
+  if(!r || !b) return;
+  r.style.display = "block";
+  r.classList.remove("ok","bad","warn");
+  b.classList.remove("ok","bad","warn");
+  if(status==="ok"){ r.classList.add("ok"); b.classList.add("ok"); b.textContent="OK"; }
+  else if(status==="bad"){ r.classList.add("bad"); b.classList.add("bad"); b.textContent="NO"; }
+  else { r.classList.add("warn"); b.classList.add("warn"); b.textContent="…"; }
+  r.innerHTML = html;
+}
+
+function markSectionBadge(sectionId, kind, text){
+  const b = document.getElementById(sectionId + "_badge");
+  if(!b) return;
+  setBadge(b, kind);
+  b.textContent = text || b.textContent;
+}
+
+function markPartBadge(partId, kind, text){
+  const b = document.getElementById(partId + "_badge");
+  if(!b) return;
+  setBadge(b, kind);
+  b.textContent = text || b.textContent;
+}
+
+function updateGlobalScore(){
+  const el = document.getElementById("globalScore");
+  el.textContent = `Глобальный счёт (авто-проверяемые): ${state.totalCorrect} / ${state.totalAuto}`;
+}
+
+function checkSection(sectionId){
+  const section = DATA.find(s => s.id === sectionId);
+  if(!section) return;
+
+  let correct = 0, total = 0;
+
+  if(section.type === "translation"){
+    section.questions.forEach((q, idx) => {
+      const id = `${section.id}_${idx+1}`;
+      const input = document.getElementById(id + "_in").value;
+      // translation: no strict auto-score (warn), show model answer after check
+      total += 0; // not counted
+      showResult(id, "warn",
+        `<div><b>Suggested variant:</b><br><span style="font-family:var(--mono)">${escapeHtml(q.en)}</span></div>
+         <div class="small" style="margin-top:8px">Авто-оценка перевода выключена: проверь смысл, времена, модальность и артикли. (Можно включить строгую проверку по вариантам — скажи.)</div>`
+      );
+    });
+    markSectionBadge(sectionId, "warn", "checked (translation)");
+    state.checkedSections.add(sectionId);
+    updateGlobalScore();
+    return;
+  }
+
+  section.questions.forEach((q, idx) => {
+    const id = `${section.id}_${idx+1}`;
+    total++;
+    let chosen = null;
+
+    if(section.type === "mcqABC"){
+      const checked = document.querySelector(`input[name="${id}"]:checked`);
+      chosen = checked ? checked.value : null; // a/b/c
+      if(!chosen){
+        showResult(id, "warn", `<b>Не выбран ответ.</b>`);
+        return;
+      }
+      const ok = chosen === q.a;
+      if(ok) correct++;
+      showResult(id, ok ? "ok" : "bad",
+        `<div><b>Correct:</b> ${escapeHtml(q.a)} <span class="small">( ${escapeHtml(q.opts[["a","b","c"].indexOf(q.a)])} )</span></div>`
+      );
+    } else { // mcq with values (a/the/—)
+      const checked = document.querySelector(`input[name="${id}"]:checked`);
+      chosen = checked ? checked.value : null;
+      if(!chosen){
+        showResult(id, "warn", `<b>Не выбран ответ.</b>`);
+        return;
+      }
+      // handle "an" cases: we keyed "a" — accept "a" as correct option, and later teacher can explain
+      const ok = chosen === q.a;
+      if(ok) correct++;
+      showResult(id, ok ? "ok" : "bad", `<div><b>Correct:</b> ${escapeHtml(q.a)}</div>`);
+    }
+  });
+
+  // update totals
+  state.totalCorrect += correct;
+  state.totalAuto += total;
+  updateGlobalScore();
+
+  const pct = Math.round((correct/total)*100);
+  const kind = pct>=80 ? "ok" : (pct>=50 ? "warn" : "bad");
+  markSectionBadge(sectionId, kind, `checked: ${correct}/${total} (${pct}%)`);
+  state.checkedSections.add(sectionId);
+}
+
+function checkPart(sectionId, partId){
+  const section = DATA.find(s => s.id === sectionId);
+  const part = section?.parts?.find(p => p.id === partId);
+  if(!part) return;
+
+  let correct = 0, total = part.questions.length;
+
+  part.questions.forEach((q, idx) => {
+    const qid = `${part.id}_${idx+1}`;
+
+    if(part.kind === "select"){
+      const val = document.getElementById(qid + "_in").value;
+      if(!val){
+        showResult(qid, "warn", `<b>Не выбран ответ.</b>`);
+        return;
+      }
+      const ok = norm(val) === norm(q.a);
+      if(ok) correct++;
+      showResult(qid, ok ? "ok" : "bad", `<div><b>Correct:</b> ${escapeHtml(q.a)}</div>`);
+    }
+
+    if(part.kind === "mcq"){
+      const checked = document.querySelector(`input[name="${qid}"]:checked`);
+      if(!checked){
+        showResult(qid, "warn", `<b>Не выбран ответ.</b>`);
+        return;
+      }
+      const val = checked.value;
+      const ok = norm(val) === norm(q.a);
+      if(ok) correct++;
+      showResult(qid, ok ? "ok" : "bad", `<div><b>Correct:</b> ${escapeHtml(q.a)}</div>`);
+    }
+
+    if(part.kind === "mcqABC"){
+      const checked = document.querySelector(`input[name="${qid}"]:checked`);
+      if(!checked){
+        showResult(qid, "warn", `<b>Не выбран ответ.</b>`);
+        return;
+      }
+      const val = checked.value; // a/b/c
+      const ok = val === q.a;
+      if(ok) correct++;
+      showResult(qid, ok ? "ok" : "bad",
+        `<div><b>Correct:</b> ${escapeHtml(q.a)} <span class="small">( ${escapeHtml(q.opts[["a","b","c"].indexOf(q.a)])} )</span></div>`
+      );
+    }
+  });
+
+  // For parts with auto-checking, count them
+  state.totalCorrect += correct;
+  state.totalAuto += total;
+  updateGlobalScore();
+
+  const pct = Math.round((correct/total)*100);
+  const kind = pct>=80 ? "ok" : (pct>=50 ? "warn" : "bad");
+  markPartBadge(partId, kind, `checked: ${correct}/${total} (${pct}%)`);
+  state.checkedParts.add(partId);
+
+  // also bump parent section badge to "checked-ish"
+  markSectionBadge(sectionId, "warn", "partially checked");
+  state.checkedSections.add(sectionId);
+}
+
+function checkAll(){
+  // reset score counters first (but keep answers)
+  state.totalCorrect = 0;
+  state.totalAuto = 0;
+  updateGlobalScore();
+
+  DATA.forEach(s => {
+    if(s.type === "mixed"){
+      s.parts.forEach(p => checkPart(s.id, p.id));
+      markSectionBadge(s.id, "warn", "checked (parts)");
+    } else {
+      checkSection(s.id);
+    }
+  });
+}
+
+function revealSectionAnswers(sectionId){
+  // Only reveal after check: if not checked, do nothing politely
+  if(!state.checkedSections.has(sectionId)){
+    alert("Сначала нажми «Проверить раздел» (или «Проверить всё»).");
+    return;
+  }
+  // Answers already shown in result blocks after checking; this button just scrolls/open.
+  document.getElementById("sec_" + sectionId).scrollIntoView({behavior:"smooth", block:"start"});
+}
+
+function revealPartAnswers(sectionId, partId){
+  if(!state.checkedParts.has(partId)){
+    alert("Сначала нажми «Проверить эту часть» (или «Проверить всё»).");
+    return;
+  }
+  document.getElementById("sec_" + sectionId).scrollIntoView({behavior:"smooth", block:"start"});
+}
+
+function revealAllAnswers(){
+  if(state.checkedSections.size === 0){
+    alert("Сначала нажми «Проверить всё» (или проверь хотя бы один раздел).");
+    return;
+  }
+  // Results are revealed during checks; here we simply ensure all result blocks are visible where they exist
+  document.querySelectorAll(".result").forEach(r => {
+    if(r.innerHTML.trim().length>0) r.style.display = "block";
+  });
+}
+
+function resetAll(){
+  // clear inputs
+  document.querySelectorAll('input[type="radio"]').forEach(i => i.checked = false);
+  document.querySelectorAll("select").forEach(s => s.value = "");
+  document.querySelectorAll("textarea").forEach(t => t.value = "");
+
+  // clear results & badges
+  document.querySelectorAll(".result").forEach(r => { r.style.display="none"; r.innerHTML=""; r.classList.remove("ok","bad","warn"); });
+  document.querySelectorAll(".badge").forEach(b => { b.classList.remove("ok","bad","warn"); b.textContent="—"; });
+
+  // restore section badges
+  DATA.forEach(s => {
+    markSectionBadge(s.id, null, "not checked");
+    if(s.type==="mixed") s.parts.forEach(p => markPartBadge(p.id, null, "not checked"));
+  });
+
+  state.checkedSections.clear();
+  state.checkedParts.clear();
+  state.totalCorrect = 0;
+  state.totalAuto = 0;
+  updateGlobalScore();
+}
+
+/* ========= Init ========= */
+render();
+updateGlobalScore();
+</script>
+</body>
+</html>

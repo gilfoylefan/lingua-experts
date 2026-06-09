@@ -1,0 +1,308 @@
+<script type="text/javascript">
+        var gk_isXlsx = false;
+        var gk_xlsxFileLookup = {};
+        var gk_fileData = {};
+        function filledCell(cell) {
+          return cell !== '' && cell != null;
+        }
+        function loadFileData(filename) {
+        if (gk_isXlsx && gk_xlsxFileLookup[filename]) {
+            try {
+                var workbook = XLSX.read(gk_fileData[filename], { type: 'base64' });
+                var firstSheetName = workbook.SheetNames[0];
+                var worksheet = workbook.Sheets[firstSheetName];
+
+                // Convert sheet to JSON to filter blank rows
+                var jsonData = XLSX.utils.sheet_to_json(worksheet, { header: 1, blankrows: false, defval: '' });
+                // Filter out blank rows (rows where all cells are empty, null, or undefined)
+                var filteredData = jsonData.filter(row => row.some(filledCell));
+
+                // Heuristic to find the header row by ignoring rows with fewer filled cells than the next row
+                var headerRowIndex = filteredData.findIndex((row, index) =>
+                  row.filter(filledCell).length >= filteredData[index + 1]?.filter(filledCell).length
+                );
+                // Fallback
+                if (headerRowIndex === -1 || headerRowIndex > 25) {
+                  headerRowIndex = 0;
+                }
+
+                // Convert filtered JSON back to CSV
+                var csv = XLSX.utils.aoa_to_sheet(filteredData.slice(headerRowIndex)); // Create a new sheet from filtered array of arrays
+                csv = XLSX.utils.sheet_to_csv(csv, { header: 1 });
+                return csv;
+            } catch (e) {
+                console.error(e);
+                return "";
+            }
+        }
+        return gk_fileData[filename] || "";
+        }
+        </script><!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Phonetic Analysis of Swadesh Lists</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+            color: #000000;
+            background: #F7FAFC;
+            position: relative;
+            overflow-x: hidden;
+        }
+        .container {
+            width: 88%; /* 6% margin on each side */
+            margin: 20px auto;
+            padding: 20px;
+            max-width: 1200px;
+            background: rgba(255, 255, 255, 0.64); /* 36% more transparent than #FFFFFF */
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: relative;
+            z-index: 10;
+        }
+        h1 {
+            text-align: center;
+            color: #000000; /* First heading black */
+            font-weight: 700;
+            font-size: 2em;
+            margin-bottom: 0.5em;
+        }
+        h2 {
+            text-align: center;
+            color: #6B46C1; /* Other headings purple */
+            font-weight: 700;
+            font-size: 1.5em;
+            margin-top: 2em;
+            margin-bottom: 0.5em;
+        }
+        p, li {
+            font-size: 1em;
+            margin-bottom: 1em;
+            text-align: justify;
+            color: #000000;
+        }
+        .lang-switch {
+            text-align: right;
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: flex-end;
+            gap: 5px;
+        }
+        .lang-switch button {
+            background: #6B46C1;
+            color: #FFFFFF;
+            border: none;
+            padding: 4px 8px;
+            border-radius: 12px;
+            cursor: pointer;
+            font-size: 0.7em;
+            font-weight: 600;
+            transition: background 0.3s ease;
+        }
+        .lang-switch button.active {
+            background: #9F7AEA;
+        }
+        .lang-switch button:hover {
+            background: #9F7AEA;
+        }
+        .ru, .en {
+            display: none;
+        }
+        .ru.active, .en.active {
+            display: block;
+        }
+        .highlight {
+            color: #EC4899; /* Pink for highlighted emojis */
+        }
+        .back-link, .footer {
+            text-align: center;
+            margin-top: 2em;
+        }
+        .back-link a {
+            color: #6B46C1;
+            text-decoration: none;
+            font-size: 1em;
+            font-weight: 600;
+        }
+        .back-link a:hover {
+            text-decoration: underline;
+            color: #9F7AEA;
+        }
+        .footer {
+            font-size: 0.9em;
+            color: #000000;
+        }
+        ul {
+            list-style-type: none;
+            padding: 0;
+        }
+        ul li {
+            margin-bottom: 0.5em;
+        }
+        /* Falling Phonetic Symbols */
+        .falling-symbols {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+        .symbol {
+            position: absolute;
+            color: #6B46C1; /* Purple, more visible */
+            opacity: 0.5;
+            font-size: 1em;
+            animation: fall 12s linear infinite;
+            user-select: none;
+        }
+        @keyframes fall {
+            0% {
+                transform: translateY(-10vh);
+                opacity: 0.5;
+            }
+            100% {
+                transform: translateY(110vh);
+                opacity: 0;
+            }
+        }
+        @media (max-width: 600px) {
+            h1 {
+                font-size: 1.5em;
+            }
+            h2 {
+                font-size: 1.2em;
+            }
+            p, li {
+                font-size: 0.95em;
+            }
+            .container {
+                padding: 15px;
+                margin: 15px auto;
+            }
+            .lang-switch button {
+                padding: 3px 6px;
+                font-size: 0.65em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="falling-symbols" id="falling-symbols"></div>
+    <div class="container">
+        <div class="lang-switch">
+            <button class="lang-btn active" data-lang="ru">RU</button>
+            <button class="lang-btn" data-lang="en">EN</button>
+        </div>
+        <div class="content ru active">
+            <h1>Использование фонетического облика слов из списка Сводеша <span class="highlight">📚</span></h1>
+            <h2>Разработка метода для выявления фонетических закономерностей в германских языках <span class="highlight">🌟</span></h2>
+            <h2>Над проектом работали <span class="highlight">🔥</span></h2>
+            <ul>
+                <li>Никогосов А. М. (БФУ им. И. Канта) <span class="highlight">👨‍🎓</span></li>
+                <li>Напилкова П. А. (БФУ им. И. Канта) <span class="highlight">👩‍🎓</span></li>
+                <li>Тёмная Л. (БФУ им. И. Канта) <span class="highlight">👩‍🎓</span></li>
+                <li>Научный руководитель: Клышинский Э. С. (НИУ ВШЭ) <span class="highlight">🧑‍🏫</span></li>
+            </ul>
+            <h2>Цель проекта <span class="highlight">🎯</span></h2>
+            <p>Разработка метода выведения устойчивых фонетических закономерностей на материале малого корпуса устойчивого базового словаря (списке Сводеша), который в будущем возможно применять при работе с большими корпусами для автоматизированного выведения новых фонетических закономерностей. <span class="highlight">📊</span></p>
+            <h2>Задачи <span class="highlight">📋</span></h2>
+            <ul>
+                <li>Провести сравнительный анализ фонетических форм слов из списка Сводеша на трех германских языках. <span class="highlight">🔍</span></li>
+                <li>Выделить наиболее частотные фонетические переходы. <span class="highlight">📈</span></li>
+                <li>Найти подтверждения выведенным закономерностям в литературе по истории языка. <span class="highlight">📚</span></li>
+                <li>Разработать программу для автоматического выведения подобных межъязыковых переходов. <span class="highlight">💻</span></li>
+            </ul>
+            <h2>Описание проекта <span class="highlight">📝</span></h2>
+            <p>В рамках проектного обучения в течение двух семестров велась работа с малыми корпусами базисной лексики – со списками Сводеша. В них входят частотные слова, отражающие простейшие концепты, которые присутствуют в абсолютном большинстве культур. Считается, что эти слова наименее подвержены влиянию других языков, а значит отражают наиболее естественные формы языка. <span class="highlight">🌍</span></p>
+            <p>В ходе работы сравнивались этимологически связанные слова из списка Сводеша на английском, шведском и нидерландском языках, приведенные к фонетической записи. Изменения в фонетической форме слов происходят быстрее, чем в графической, поэтому работа на фонетическом уровне позволяет отследить наиболее актуальные тенденции в языках и в том числе те, которые недостаточно описаны в литературе. <span class="highlight">🔊</span></p>
+            <h2>Текущие результаты и перспективы <span class="highlight">🌟</span></h2>
+            <p>Проведя сравнительный анализ 207 элементов списка Сводеша на трех языках, мы обнаружили наиболее характерные переходы в языковых парах английский-нидерландский и шведский-нидерландский. Пяти самым частотным переходам из каждой языковой пары нашлись подтверждения в учебниках и теоретических работах по истории германских языков. Это говорит о надежности выработанного метода. <span class="highlight">✅</span></p>
+            <p>В настоящее время ведется работа по автоматизации процесса поиска частотных переходов при помощи библиотек Python (PyTorch, Transformers), а также с использованием надежной и дообучаемой модели BERT. В будущем использование такой программы позволит нам быстро обрабатывать объемные тексты на предмет частотных переходов, которые, при соотнесении с результатами анализа фонетических форм из списка Сводеша, помогут подтвердить или опровергнуть менее частотные фонетические гипотезы, сделанные на основе сопоставительного анализа списков. Таким образом появится возможность сформулировать новые фонетические правила и вывести новые закономерности в развитии рассматриваемых языков. <span class="highlight">🚀</span></p>
+        </div>
+        <div class="content en">
+            <h1>Phonetic Analysis of Swadesh Lists <span class="highlight">📚</span></h1>
+            <h2>Developing a method to identify phonetic patterns in Germanic languages <span class="highlight">🌟</span></h2>
+            <h2>Project Team <span class="highlight">🔥</span></h2>
+            <ul>
+                <li>Nikogosov A. M. (BFU named after I. Kant) <span class="highlight">👨‍🎓</span></li>
+                <li>Napilkova P. A. (BFU named after I. Kant) <span class="highlight">👩‍🎓</span></li>
+                <li>Tyomnaya L. (BFU named after I. Kant) <span class="highlight">👩‍🎓</span></li>
+                <li>Supervisor: Klyshinsky E. S. (HSE University) <span class="highlight">🧑‍🏫</span></li>
+            </ul>
+            <h2>Project Objective <span class="highlight">🎯</span></h2>
+            <p>Developing a method to identify stable phonetic patterns using a small corpus of basic vocabulary (Swadesh lists), which can be applied to larger corpora for automated detection of new phonetic patterns. <span class="highlight">📊</span></p>
+            <h2>Tasks <span class="highlight">📋</span></h2>
+            <ul>
+                <li>Conduct a comparative analysis of phonetic forms of words from Swadesh lists in three Germanic languages. <span class="highlight">🔍</span></li>
+                <li>Identify the most frequent phonetic transitions. <span class="highlight">📈</span></li>
+                <li>Find confirmation of identified patterns in the literature on language history. <span class="highlight">📚</span></li>
+                <li>Develop a program for the automatic detection of such interlingual transitions. <span class="highlight">💻</span></li>
+            </ul>
+            <h2>Project Description <span class="highlight">📝</span></h2>
+            <p>Within the framework of project-based learning over two semesters, we worked with small corpora of basic vocabulary—Swadesh lists. These include frequent words reflecting basic concepts present in most cultures. These words are considered least susceptible to influence from other languages, thus reflecting the most natural forms of a language. <span class="highlight">🌍</span></p>
+            <p>The project involved comparing etymologically related words from Swadesh lists in English, Swedish, and Dutch, transcribed phonetically. Changes in phonetic forms occur faster than in orthographic forms, so working at the phonetic level allows tracking the most current trends in languages, including those insufficiently described in the literature. <span class="highlight">🔊</span></p>
+            <h2>Current Results and Prospects <span class="highlight">🌟</span></h2>
+            <p>After conducting a comparative analysis of 207 elements from Swadesh lists across three languages, we identified the most characteristic transitions in the English-Dutch and Swedish-Dutch language pairs. The five most frequent transitions in each pair were confirmed in textbooks and theoretical works on the history of Germanic languages, indicating the reliability of the developed method. <span class="highlight">✅</span></p>
+            <p>Currently, work is underway to automate the process of identifying frequent transitions using Python libraries (PyTorch, Transformers) and the robust, trainable BERT model. In the future, this program will enable rapid processing of large texts to identify frequent transitions, which, when correlated with the analysis of phonetic forms from Swadesh lists, will help confirm or refute less frequent phonetic hypotheses derived from comparative analysis. This will facilitate the formulation of new phonetic rules and the identification of new patterns in the development of the studied languages. <span class="highlight">🚀</span></p>
+        </div>
+        <div class="back-link">
+            <a href="#" class="ru active">Назад <span class="highlight">⬅️</span></a>
+            <a href="#" class="en">Back <span class="highlight">⬅️</span></a>
+        </div>
+        <div class="footer">
+            <span class="ru active">© 2025 Экспериментальная лингвистика и ИИ. Все права защищены. <span class="highlight">🛠️</span></span>
+            <span class="en">© 2025 Experimental Linguistics and AI. All rights reserved. <span class="highlight">🛠️</span></span>
+        </div>
+    </div>
+    <script>
+        // Language Switcher
+        const langButtons = document.querySelectorAll('.lang-btn');
+        const ruContent = document.querySelectorAll('.ru');
+        const enContent = document.querySelectorAll('.en');
+
+        langButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                const lang = button.getAttribute('data-lang');
+                langButtons.forEach(btn => btn.classList.remove('active'));
+                button.classList.add('active');
+
+                if (lang === 'ru') {
+                    ruContent.forEach(el => el.classList.add('active'));
+                    enContent.forEach(el => el.classList.remove('active'));
+                } else {
+                    enContent.forEach(el => el.classList.add('active'));
+                    ruContent.forEach(el => el.classList.remove('active'));
+                }
+            });
+        });
+
+        // Falling Phonetic Symbols
+        const symbols = ['/æ/', '/ʃ/', '/ŋ/', '/θ/', '/ð/', '/ɪ/', '/ʊ/', '/ɒ/', '/ʌ/', '/ɛ/'];
+        const fallingSymbols = document.getElementById('falling-symbols');
+
+        function createSymbol() {
+            const symbol = document.createElement('div');
+            symbol.className = 'symbol';
+            symbol.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+            symbol.style.left = Math.random() * 100 + 'vw';
+            symbol.style.animationDuration = (10 + Math.random() * 5) + 's'; // 10-15s
+            fallingSymbols.appendChild(symbol);
+            setTimeout(() => symbol.remove(), 15000); // Remove after animation
+        }
+
+        // Initial symbols and continuous creation
+        for (let i = 0; i < 10; i++) {
+            setTimeout(createSymbol, i * 200); // Stagger initial symbols
+        }
+        setInterval(createSymbol, 1000); // Create new symbol every 1000ms
+    </script>
+</body>
+</html>

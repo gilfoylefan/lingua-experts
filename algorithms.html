@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Алгоритмы и структуры данных 🚀</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/monokai.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+    <script>hljs.highlightAll();</script>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(180deg, #0a0a0a, #1a1a2e);
+            color: #e0e0e0;
+            font-family: 'JetBrains Mono', monospace;
+            overflow-x: hidden;
+            position: relative;
+        }
+        /* Matrix effect */
+        #matrix {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            opacity: 0.15;
+        }
+        /* Header with scrolling code */
+        #header {
+            position: relative;
+            width: 100%;
+            height: 100px;
+            background: #000;
+            overflow: hidden;
+            border-bottom: 2px solid #00ff00;
+            box-shadow: 0 0 20px rgba(0, 255, 0, 0.3);
+            z-index: 10;
+        }
+        #header p {
+            position: absolute;
+            width: 100%;
+            white-space: nowrap;
+            font-size: 20px;
+            text-shadow: 0 0 10px #00ff00;
+            animation: scrollText 20s linear infinite, glitch 2s infinite;
+        }
+        #header p:nth-child(2) {
+            bottom: 10px;
+            animation: scrollTextReverse 20s linear infinite, glitch 2.5s infinite;
+        }
+        @keyframes scrollText {
+            0% { transform: translateX(100%); }
+            100% { transform: translateX(-100%); }
+        }
+        @keyframes scrollTextReverse {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+        @keyframes glitch {
+            0%, 100% { text-shadow: 0 0 5px #00ff00, 0 0 10px #00ff00; }
+            10% { text-shadow: 2px 2px 5px #ff00ff, -2px -2px 10px #00ffff; }
+            20% { text-shadow: -2px 2px 5px #00ff00, 2px -2px 10px #ff00ff; }
+        }
+        /* Content */
+        .content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            position: relative;
+            z-index: 5;
+        }
+        h1 {
+            font-size: 36px;
+            color: #00ff00;
+            text-shadow: 0 0 10px #00ff00;
+            margin-bottom: 20px;
+            display: inline-block;
+            overflow: hidden;
+            white-space: nowrap;
+            animation: typing 2s steps(40, end);
+        }
+        @keyframes typing {
+            from { width: 0; }
+            to { width: 100%; }
+        }
+        h2 {
+            font-size: 28px;
+            color: #00ff00;
+            text-shadow: 0 0 10px #00ff00;
+            margin: 40px 0 20px;
+        }
+        h3 {
+            font-size: 22px;
+            color: #ff00ff;
+            text-shadow: 0 0 10px #ff00ff;
+            margin: 20px 0 10px;
+        }
+        p, li {
+            font-size: 16px;
+            line-height: 1.6;
+            color: #e0e0e0;
+        }
+        .card {
+            background: #1a1a2e;
+            border: 1px solid #00ff00;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 0 15px rgba(0, 255, 0, 0.2);
+            animation: pulse 2s infinite;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 0 25px rgba(0, 255, 0, 0.4);
+        }
+        @keyframes pulse {
+            0%, 100% { box-shadow: 0 0 15px rgba(0, 255, 0, 0.2); }
+            50% { box-shadow: 0 0 20px rgba(0, 255, 0, 0.3); }
+        }
+        .material-link {
+            color: #00ff00;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        .material-link:hover {
+            color: #00ff99;
+            text-shadow: 0 0 10px #00ff99;
+        }
+        pre code {
+            background: #2d2d44;
+            border: 1px solid #ff00ff;
+            border-radius: 8px;
+            padding: 15px;
+            font-size: 14px;
+        }
+        .plan ul {
+            list-style: none;
+            padding: 0;
+        }
+        .plan li {
+            margin: 10px 0;
+            padding: 10px;
+            background: #2d2d44;
+            border-left: 4px solid #ff00ff;
+            border-radius: 4px;
+        }
+        .semester {
+            margin-top: 20px;
+        }
+        .semester h3 {
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            color: #ff00ff;
+            text-shadow: 0 0 10px #ff00ff;
+        }
+        .semester h3::before {
+            content: '▶';
+            margin-right: 10px;
+            transition: transform 0.3s ease;
+        }
+        .semester.active h3::before {
+            transform: rotate(90deg);
+        }
+        .semester-content {
+            display: none;
+            padding: 10px 0;
+        }
+        .semester.active .semester-content {
+            display: block;
+        }
+        /* Download button */
+        .download-btn {
+            display: inline-block;
+            padding: 12px 24px;
+            background: #000;
+            color: #00ff00;
+            border: 2px solid #00ff00;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            text-shadow: 0 0 10px #00ff00;
+        }
+        .download-btn:hover {
+            background: #00ff00;
+            color: #000;
+            box-shadow: 0 0 20px #00ff00;
+        }
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 100;
+            justify-content: center;
+            align-items: center;
+        }
+        .modal-content {
+            background: #1a1a2e;
+            border: 2px solid #00ff00;
+            border-radius: 8px;
+            padding: 20px;
+            max-width: 600px;
+            width: 90%;
+            color: #e0e0e0;
+            position: relative;
+        }
+        .close-btn {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            color: #ff00ff;
+            font-size: 24px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <canvas id="matrix"></canvas>
+    <!-- Header with scrolling code -->
+    <div id="header">
+        <p>
+            "print('Hello, World!') - Python" &nbsp;&nbsp;&nbsp; "echo 'Hello, World!' - Bash" &nbsp;&nbsp;&nbsp; 
+            "System.out.println('Hello, World!'); - Java" &nbsp;&nbsp;&nbsp; "console.log('Hello, World!'); - JavaScript"
+        </p>
+        <p>
+            "cout << 'Hello, World!' << endl; - C++" &nbsp;&nbsp;&nbsp; "printf('Hello, World!'); - C" &nbsp;&nbsp;&nbsp; 
+            "print('Bonjour, le monde!') - Python (French)" &nbsp;&nbsp;&nbsp; "println('Hola, Mundo!'); - Kotlin"
+        </p>
+    </div>
+
+    <!-- Main content -->
+    <div class="content">
+        <h1>Алгоритмы и структуры данных 🚀</h1>
+        <div class="card">
+            <p>Дисциплина "Алгоритмы и структуры данных" предназначена для изучения основ алгоритмического мышления, разработки эффективных алгоритмов и работы с различными структурами данных. Студенты изучат базовые и продвинутые алгоритмы, а также научатся применять их для решения различных задач в области программирования и лингвистики.</p>
+            <p>🔬✨ Изучаем язык и код! 🧠💡 <br>
+            В этом курсе студенты погружаются в Python 🐍, знакомятся с его типами данных, базовыми алгоритмами и мощными библиотеками для обработки естественного языка 🗣️➡️🤖. Мы не только анализируем текст, но и учимся визуализировать 📊 полученные данные, превращая сухие цифры в наглядные графики и схемы. <br>
+            📌 Что вас ждет? <br>
+            ✅ Разработка алгоритмов для лингвистического анализа 📝🔍 <br>
+            ✅ Создание консольных приложений и игр 🎮👾 <br>
+            ✅ Пополнение портфолио 💼📂, которое поможет при трудоустройстве<br>
+            Готовы соединить лингвистику и программирование? 🚀🔗 Тогда присоединяйтесь!</p>
+            <a href="#plan" class="download-btn">Скачать материалы курса 📥</a>
+        </div>
+
+        <h2>Примеры заданий 🧩</h2>
+        <div class="card">
+            <ul>
+                <li>Реализовать алгоритм сортировки массива методом пузырька.</li>
+                <li>Написать программу для поиска наибольшего общего делителя двух чисел с использованием алгоритма Евклида.</li>
+                <li>Реализовать структуру данных "стек" с помощью массива или списка.</li>
+            </ul>
+        </div>
+
+        <h2>Примеры решения заданий 💾</h2>
+        <div class="card">
+            <h3>Задание: Реализовать алгоритм сортировки пузырьком</h3>
+            <pre><code>
+def bubble_sort(arr):
+    n = len(arr)
+    for i in range(n):
+        for j in range(0, n-i-1):
+            if arr[j] > arr[j+1]:
+                arr[j], arr[j+1] = arr[j+1], arr[j]
+    return arr
+            </code></pre>
+        </div>
+
+        <h2>Код студентов 👨‍💻</h2>
+        <div class="card">
+            <p>Пример кода студента по заданию сортировки массива:</p>
+            <pre><code>
+arr = [64, 34, 25, 12, 22, 11, 90]
+sorted_arr = bubble_sort(arr)
+print("Отсортированный массив:", sorted_arr)
+            </code></pre>
+        </div>
+
+        <h2>Учебные проекты студентов 🛠️</h2>
+        <div class="card">
+            <p>Студенты также создают проекты, используя алгоритмы и структуры данных, такие как:</p>
+            <ul>
+                <li>Программа для моделирования очереди в банке с использованием очереди FIFO.</li>
+                <li>Проект по созданию программы для анализа текстов на естественном языке с использованием словарей и множества.</li>
+            </ul>
+            <p><a href="student_codes.html" target="_blank" style="color: #ffcc00; font-weight: bold; text-decoration: none;">
+            🔗 Посмотреть работы студентов
+            </a></p>
+        </div>
+
+        <div class="plan" id="plan">
+            <h2>План занятий 📅</h2>
+            <div class="semester">
+                <h3>1 семестр</h3>
+                <div class="semester-content">
+                    <ul>
+                        <li><strong>Занятие 1-2:</strong> Вводная лекция - <a href="https://colab.research.google.com/drive/1lxRuLXBVQjCnuOZh9OU43-bKyLChlA3D?usp=drive_link" class="material-link">Материалы</a></li>
+                        <li><strong>Занятие 3-4:</strong> Библиотека nltk + графики - <a href="https://colab.research.google.com/drive/13cfOZSr6QtKVUeAaD49jNUxzSyB7CUFb?usp=drive_link" class="material-link">Материалы</a></li>
+                        <li><strong>Занятие 5-6:</strong> Основы python, типы данных, объекты, классы - <a href="https://docs.google.com/presentation/d/1i1W5Bc1uBIFY57Ew7HzHDG4yt5mOak4_aJcb6tkdGPQ/edit?usp=drive_link" class="material-link">Материалы</a></li>
+                        <li><strong>Занятие 7-8:</strong> Списки - <a href="https://docs.google.com/presentation/d/1OgCY3k_CTrQQ0SdXRElYo-MTeS12G8KFVbZ5GBZv5Qs/edit?usp=drive_link" class="material-link">Материалы</a></li>
+                        <li><strong>Занятие 9-10:</strong> Словари - <a href="https://docs.google.com/presentation/d/1otb-bbHWj99qshtSekkKy0hcjyGepAutCH3wehdB61c/edit?usp=drive_link" class="material-link">Материалы</a></li>
+                        <li><strong>Условия:</strong> <a href="https://docs.google.com/presentation/d/1pI6K0v_mLiGV1DXFg6zuuBgalHN1lTp8JdYzrBkYI50/edit?usp=sharing" class="material-link">Создание программы, прогнозирующей выигрышные числа лотереи</a></li>
+                        <li><strong>Занятие 11-12:</strong> Кортежи, множества - <a href="https://docs.google.com/presentation/d/16gkGsmkuuURpIdX_GuiuQ3_pqdJfgaDrOTiinQ4wyPk/edit?usp=sharing" class="material-link">Материалы</a></li>
+                        <li><strong>Занятие 13-14:</strong> Задачи - <a href="https://docs.google.com/document/d/1RLilz2hPs59iNBnGcSABlLlvE2lBfWDNaPSCTceBaas/edit?tab=t.0" class="material-link">Решение типовых задач</a></li>
+                        <li><strong>Занятие 15-16:</strong> Ввод данных с клавиатуры, повторение, задачи</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="semester">
+                <h3>2 семестр</h3>
+                <div class="semester-content">
+                    <ul>
+                        <li><strong>Занятие 17-18:</strong> Повторение, множества, массивы, алгоритмы - <a href="https://docs.google.com/presentation/d/1ctTCq2B-AmR84NZEaxd8khK-9ZF2RhZd4Z07n9uoQHQ/edit?usp=drive_link" class="material-link">Материалы</a> - <a href="https://drive.google.com/file/d/1cDuVH2FDtzAcrLCcl25902s90-2k3bvB/view?usp=drive_link" class="material-link">Файл записи</a></li>
+                        <li><strong>Занятие 19:</strong> Основные понятия - <a href="https://docs.google.com/presentation/d/1mMGIMdjMYOM4fHPzk3G6Cs9iGnDF0WNWpYYisRJe7ws/edit?usp=sharing" class="material-link">Материалы</a> - <a href="https://drive.google.com/file/d/1X-JZG0ADc9LtSo0C_Vg3RVWzIMt0mv3t/view?usp=sharing" class="material-link">Электронная книга</a></li>
+                        <li><strong>Занятие 20:</strong> Структуры данных - <a href="https://docs.google.com/presentation/d/10BYNSZt2xcqFu5TxT3QfqISdRaZbQKq5jzEk1n0PIJw/edit?usp=sharing" class="material-link">Материалы</a> - <a href="https://drive.google.com/file/d/1E8AsblVlvlMUJhgBFLDh2hHiBvCNLkkI/view?usp=sharing" class="material-link">Решение задачи</a> - <a href="https://colab.research.google.com/drive/1YrjuYd0CaQxCK8vPZ1JLTMQWK_7Klv2S?usp=sharing" class="material-link">Пример решения</a></li>
+                        <li><strong>Занятие 21:</strong> Множества + re (Regular Expressions) - <a href="https://docs.google.com/presentation/d/18RWvR4tVj_JqkMrpuT_MguArBzsAJMXLolL6HHSEf08/edit?usp=sharing" class="material-link">Материалы</a> - <a href="https://colab.research.google.com/drive/1pPwL72eq4l-NDqCTdFXViyVk9Oi_dkaq?usp=sharing" class="material-link">Пример решения</a></li>
+                        <li><strong>Библиотека Re:</strong> <a href="https://docs.google.com/presentation/d/1pK6TLY0IxKbZZiqQ02OxwndAIvh13erPbJO1vBIhuhg/edit?usp=sharing" class="material-link">Материалы</a> - <a href="https://docs.google.com/document/d/1_4je8GDP5ZOU2CI8ICfvVoGGSIQH6rQc0Xo2CE_Gb2w/edit?usp=sharing" class="material-link">Справка по библиотекам</a></li>
+                        <li><strong>Занятие 22:</strong> Практика - <a href="https://docs.google.com/presentation/d/1McjbVssdHF6eXzdPvetfbbjYa_M6QhKXXqe5CdKbLqE/edit?usp=sharing" class="material-link">Материалы</a> - <a href="https://docs.google.com/presentation/d/1ZUgRC8SnifAWyTECrLf5keVNcBGi4HrkzjeVKJPo23M/edit?usp=sharing" class="material-link">Пример решения</a></li>
+                        <li><strong>Занятие 23:</strong> Библиотека NLTK - <a href="https://colab.research.google.com/drive/1qy-aC5hppTQSFrmxXnd2S3OP9CGWtFUk?usp=sharing" class="material-link">Материалы</a> - <a href="https://my.mts-link.ru/61830065/1162291601/record-new/668496832/record-file/1276822194" class="material-link">Видеоматериал</a></li>
+                        <li><strong>Занятие 24:</strong> Практика - Написание визуала для симулятора университета - <a href="https://drive.google.com/drive/folders/1agBVv-aYjjgYSX57tZewrSg2csxJF6S0?usp=sharing" class="material-link">Материалы</a> - <a href="https://my.mts-link.ru/61830065/1162291601/record-new/668496832/record-file/1292811041" class="material-link">Видеоматериал</a></li>
+                        <li><strong>Занятие 25:</strong> Библиотека spaCy - <a href="https://colab.research.google.com/drive/10BchyH_4dzD1xh9EOrRXG4gfkxwrYDOl?usp=drive_link" class="material-link">Материалы</a> - <a href="https://my.mts-link.ru/61830065/1162291601/record-new/668496832/record-file/1301216497" class="material-link">Видеоматериал</a></li>
+                        <li><strong>Занятие 26:</strong> Практика</li>
+                        <li><strong>Занятие 27:</strong> Библиотека Stanza - <a href="https://colab.research.google.com/drive/10BchyH_4dzD1xh9EOrRXG4gfkxwrYDOl?usp=drive_link" class="material-link">Материалы</a> - <a href="https://my.mts-link.ru/61830065/1162291601/record-new/668496832/record-file/1301216497" class="material-link">Видеоматериал</a></li>
+                        <li><strong>Занятие 28:</strong> Практика - <a href="https://colab.research.google.com/drive/1lYSUw1uRL8DhkbSARI1MUHXmOZsRTUyT?usp=sharing" class="material-link">Материалы</a></li>
+                        <li><strong>Занятие 29:</strong> Библиотека TextBlob - <a href="https://docs.google.com/spreadsheets/d/1b78qITKWg64J6xMDcaB96Y8N7TnmDPkwkGOgaTH-_xM/edit?gid=0#gid=0" class="material-link">Материалы</a></li>
+                        <li><strong>Занятие 30:</strong> Практика</li>
+                        <li><strong>Занятие 31:</strong> Библиотека Pandas</li>
+                        <li><strong>Занятие 32:</strong> Практика</li>
+                        <li><strong>Занятие 33:</strong> Библиотека BeautifulSoup & Scrapy</li>
+                        <li><strong>Занятие 34:</strong> Практика</li>
+                        <li><strong>Занятие 35:</strong> Машинное обучение и генерация текста - <a href="https://scikit-learn.org/stable/" class="material-link">scikit-learn</a>, <a href="https://gensim.org/" class="material-link">Gensim</a>, <a href="https://huggingface.co/transformers/" class="material-link">transformers (Hugging Face)</a></li>
+                        <li><strong>Занятие 36:</strong> Теория (все основные понятия в формате тестирования) + портфолио</li>
+                        <li><strong>Бонус:</strong> Гайд по переводу видеоигр - <a href="https://colab.research.google.com/drive/1Qg1QQtxyLpI0mjYxMRRMuKj2oSntVxCt?usp=drive_link" class="material-link">Документ</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal -->
+    <div class="modal" id="courseModal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal()">×</span>
+            <h2>Структура курса 📚</h2>
+            <p>Курс "Алгоритмы и структуры данных" включает 36 занятий, разделенных на два семестра. Вы изучите Python, алгоритмы, структуры данных и их применение в лингвистике. Основные темы:</p>
+            <ul>
+                <li>Основы Python и типы данных 🐍</li>
+                <li>Алгоритмы сортировки и поиска 🔍</li>
+                <li>Структуры данных: списки, словари, множества 📚</li>
+                <li>Обработка текстов с NLTK, spaCy, Stanza 📝</li>
+                <li>Машинное обучение и генерация текста 🤖</li>
+            </ul>
+            <p>Готовы начать? Нажмите на "План занятий" ниже, чтобы изучить материалы!</p>
+            <a href="#plan" class="download-btn" onclick="closeModal()">Перейти к плану 📅</a>
+        </div>
+    </div>
+
+    <script>
+        // Matrix effect
+        const canvas = document.getElementById('matrix');
+        const ctx = canvas.getContext('2d');
+        canvas.height = window.innerHeight;
+        canvas.width = window.innerWidth;
+        const chars = '01ABCDEF';
+        const fontSize = 14;
+        const columns = canvas.width / fontSize;
+        const drops = [];
+        for (let x = 0; x < columns; x++) drops[x] = 1;
+        function draw() {
+            ctx.fillStyle = 'rgba(0, 0, 0, 0.05)';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            ctx.fillStyle = '#00ff00';
+            ctx.font = fontSize + 'px JetBrains Mono';
+            for (let i = 0; i < drops.length; i++) {
+                const text = chars.charAt(Math.floor(Math.random() * chars.length));
+                ctx.fillText(text, i * fontSize, drops[i] * fontSize);
+                if (drops[i] * fontSize > canvas.height && Math.random() > 0.975) drops[i] = 0;
+                drops[i]++;
+            }
+        }
+        setInterval(draw, 33);
+
+        // Toggle semester content
+        document.querySelectorAll('.semester h3').forEach(header => {
+            header.addEventListener('click', () => {
+                const semester = header.parentElement;
+                semester.classList.toggle('active');
+            });
+        });
+
+        // Modal functionality
+        function openModal() {
+            document.getElementById('courseModal').style.display = 'flex';
+        }
+        function closeModal() {
+            document.getElementById('courseModal').style.display = 'none';
+        }
+        document.querySelector('.download-btn').addEventListener('click', openModal);
+    </script>
+</body>
+</html>

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Коды студентов</title>
+    
+    <!-- Подключение Highlight.js -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+    <script>hljs.highlightAll();</script>
+
+    <!-- Стили -->
+    <style>
+        body { font-family: Arial, sans-serif; background-color: #1e1e1e; color: #ffffff; padding: 20px; }
+        h1 { text-align: center; color: #ffcc00; }
+        h2, h3 { color: #ff9900; }
+        p { font-size: 1.1em; line-height: 1.5; }
+        .code-block { background: #2e2e2e; padding: 15px; border-radius: 8px; margin-bottom: 20px; }
+        pre { border-radius: 8px; padding: 10px; }
+    </style>
+</head>
+<body>
+
+    <h1>🎓 Коды студентов</h1>
+    <p>Здесь собраны интересные примеры программ, написанных студентами в рамках курса.</p>
+
+    <div class="code-block">
+        <h2>🔹 Симулятор университета</h2>
+        <p><b>Описание:</b> Текстовая программа, которая помогает студенту понять свои трудности в учёбе и получить совет.</p>
+        <pre><code class="language-python">
+def university_simulator():
+    print("Тяжело ли учиться в универе? (да/нет)")
+    response = input().strip().lower()
+    
+    if response == "да":
+        print("Почему тяжело? Выберите вариант:")
+        print("1. Много заданий")
+        print("2. Сложные предметы")
+        print("3. Недостаточно времени")
+        print("4. Преподаватели плохо объясняют")
+        print("5. Тяжело совмещать учёбу с работой")
+        reason = input().strip()
+        
+        advice = {
+            "1": "Совет: Планируйте своё время и разбивайте задания на части.",
+            "2": "Совет: Найдите дополнительные материалы или репетитора.",
+            "3": "Совет: Организуйте день так, чтобы хватало времени на учёбу.",
+            "4": "Совет: Ищите альтернативные источники информации.",
+            "5": "Совет: Подумайте о гибком графике работы."
+        }
+        
+        print(advice.get(reason, "Неизвестный вариант, но поддержка друзей и преподавателей поможет!"))
+    
+    elif response == "нет":
+        print("Отлично! Значит, у вас всё под контролем. Продолжайте в том же духе!")
+    else:
+        print("Пожалуйста, введите 'да' или 'нет'.")
+
+university_simulator()
+        </code></pre>
+    </div>
+
+    <!-- Сюда можно добавлять ещё примеры кода -->
+    
+</body>
+</html>
